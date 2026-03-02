@@ -23,8 +23,8 @@ public class Game {
         GameWorld world = new GameWorld();
 
 
-        //2. make a view to look into the game world
-        UserView view = new UserView(world, 500, 500);
+        //2. make a view to look into the game world (adjusted to use GameView instead)
+        GameView view = new GameView(world, 500, 500);
         //optional: draw a 1-metre grid over the view
         //view.setGridResolution(1);
 
@@ -38,10 +38,10 @@ public class Game {
         view.addKeyListener(new KeyAdapter() {
             public void keyPressed(KeyEvent e){
                 if(e.getKeyCode() == KeyEvent.VK_LEFT){
-                    world.getPlayer().startWalking(-5);
+                    world.getPlayer().moveLeft();
                 }
                 if(e.getKeyCode() == KeyEvent.VK_RIGHT){
-                    world.getPlayer().startWalking(5);
+                    world.getPlayer().moveRight();
                 }
                 if(e.getKeyCode() == KeyEvent.VK_SPACE){
                     world.getPlayer().jump(10);
@@ -65,6 +65,8 @@ public class Game {
         frame.pack();
         // finally, make the frame visible
         frame.setVisible(true);
+
+        view.requestFocus();
 
         //optional: uncomment this to make a debugging view
         //  JFrame debugView = new DebugViewer(world, 500, 500);
